@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { PYRAMID_STEPS } from '../constants';
+import { PYRAMID_UI_CONFIG } from '../constants';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface LayerProps {
   level: string;
@@ -39,7 +40,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
           ease: "easeInOut",
         }}
       >
-        {/* Isometric crystal shape */}
         <div
           className="relative transition-all duration-500"
           style={{
@@ -49,7 +49,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
             transform: "rotateX(60deg) rotateZ(45deg)",
           }}
         >
-          {/* Top face */}
           <div
             className="absolute inset-0 transition-all duration-500 backdrop-blur-sm"
             style={{
@@ -62,7 +61,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
               border: `1px solid ${glowColor}`,
             }}
           >
-            {/* Grid texture for L3 */}
             {level === "L3" && (
               <div
                 className="absolute inset-0"
@@ -77,7 +75,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
               />
             )}
 
-            {/* Energy flow for L2 */}
             {level === "L2" && (
               <>
                 <motion.div
@@ -112,7 +109,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
               </>
             )}
 
-            {/* Crystalline effect for L1 */}
             {level === "L1" && (
               <motion.div
                 className="absolute inset-0"
@@ -131,7 +127,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
             )}
           </div>
 
-          {/* Neon edges - Top */}
           <div
             className="absolute top-0 left-0 right-0 h-[2px] transition-all duration-500"
             style={{
@@ -140,7 +135,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
             }}
           />
 
-          {/* Neon edges - Left */}
           <div
             className="absolute top-0 left-0 bottom-0 w-[2px] transition-all duration-500"
             style={{
@@ -149,7 +143,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
             }}
           />
 
-          {/* Neon edges - Right */}
           <div
             className="absolute top-0 right-0 bottom-0 w-[2px] transition-all duration-500"
             style={{
@@ -158,7 +151,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
             }}
           />
 
-          {/* Neon edges - Bottom */}
           <div
             className="absolute bottom-0 left-0 right-0 h-[2px] transition-all duration-500"
             style={{
@@ -168,7 +160,6 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
           />
         </div>
 
-        {/* Label - Show title */}
         <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-20">
           <div className="text-sm font-semibold text-white/80">{title}</div>
         </div>
@@ -179,42 +170,26 @@ function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opa
 
 export const Pyramid = () => {
   const [activeStep, setActiveStep] = useState<number | null>(null);
+  const { content } = useLanguage();
+  const stepsContent = content.pyramid.steps;
 
-  // Map PYRAMID_STEPS to crystal layers
-  const layers = PYRAMID_STEPS.map((step, index) => {
-    const configs = [
-      {
-        level: "L1",
-        size: 160,
-        color: "#06b6d4",
-        glowColor: "#22d3ee",
-        zIndex: 3,
-        opacity: 40,
-        englishTitle: "System",
-      },
-      {
-        level: "L2",
-        size: 220,
-        color: "#8b5cf6",
-        glowColor: "#a78bfa",
-        zIndex: 2,
-        opacity: 35,
-        englishTitle: "Scale",
-      },
-      {
-        level: "L3",
-        size: 280,
-        color: "#3b82f6",
-        glowColor: "#60a5fa",
-        zIndex: 1,
-        opacity: 30,
-        englishTitle: "Validation",
-      },
-    ];
+  // Merge content with UI config
+  const steps = stepsContent.map((step, idx) => ({
+    ...step,
+    ...PYRAMID_UI_CONFIG[idx]
+  }));
+
+  const layers = steps.map((step, index) => {
+    // English titles are inside parens in the main title for now, or could be separate fields
+    // Extracting short title for the crystal label if needed, essentially hardcoded logic based on original design
+    const shortTitle = ["System", "Scale", "Validation"][index]; 
 
     return {
-      ...configs[index],
-      title: configs[index].englishTitle,
+      ...step.levelConfig,
+      title: shortTitle,
+      color: step.color === "text-brand-accent" ? "#06b6d4" : step.color === "text-brand-primary" ? "#8b5cf6" : "#3b82f6", // Mapping tailwind text colors to hex for canvas/inline styles approximately
+      // Overriding above simplistic mapping with the config from constants to be safe
+      ...PYRAMID_UI_CONFIG[index], 
       delay: index * 0.5,
     };
   });
@@ -222,18 +197,14 @@ export const Pyramid = () => {
   return (
     <section id="methodology" className="py-24 bg-[#0B0F19] relative overflow-hidden">
 
-      {/* 1. Atmospheric Background */}
       <div className="absolute inset-0 pointer-events-none">
-          {/* Grid Floor */}
           <div className="absolute bottom-0 left-0 w-full h-[50%] bg-[linear-gradient(to_right,#2a2a2a_1px,transparent_1px),linear-gradient(to_bottom,#2a2a2a_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_top,black,transparent)] opacity-20 transform perspective-[500px] rotateX(60deg) origin-bottom"></div>
-          {/* Spotlights */}
           <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[120px]" />
           <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-secondary/10 rounded-full blur-[100px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Section Header */}
         <div className="text-center mb-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -242,7 +213,7 @@ export const Pyramid = () => {
             className="inline-block"
           >
              <h2 className="text-4xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 tracking-tight">
-                全案增长服务
+                {content.pyramid.title}
              </h2>
              <div className="h-1 w-24 bg-brand-primary mx-auto rounded-full shadow-[0_0_20px_rgba(99,102,241,0.5)]"></div>
           </motion.div>
@@ -250,23 +221,21 @@ export const Pyramid = () => {
 
         <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
 
-          {/* LEFT: THE CRYSTAL CORE (3D Visual) */}
           <div className="w-full lg:w-1/2 h-[600px] flex items-center justify-center relative">
             <div className="relative w-full h-full">
-              {/* Render crystal layers */}
-              {PYRAMID_STEPS.map((step, index) => {
+              {steps.map((step, index) => {
                 const layerConfig = layers[index];
                 return (
                   <CrystalLayer
                     key={index}
-                    level={layerConfig.level}
+                    level={layerConfig.levelConfig.level}
                     title={layerConfig.title}
-                    size={layerConfig.size}
-                    color={layerConfig.color}
+                    size={layerConfig.levelConfig.size}
+                    color={layerConfig.color} // Hex color from UI config
                     glowColor={layerConfig.glowColor}
                     delay={layerConfig.delay}
-                    zIndex={layerConfig.zIndex}
-                    opacity={layerConfig.opacity}
+                    zIndex={layerConfig.levelConfig.zIndex}
+                    opacity={layerConfig.levelConfig.opacity}
                     isActive={activeStep === index}
                     onHover={() => setActiveStep(index)}
                     onLeave={() => setActiveStep(null)}
@@ -276,9 +245,8 @@ export const Pyramid = () => {
             </div>
           </div>
 
-          {/* RIGHT: HUD CONTENT CARDS */}
           <div className="w-full lg:w-1/2 space-y-8">
-             {PYRAMID_STEPS.map((step, index) => {
+             {steps.map((step, index) => {
                  const isActive = activeStep === index;
                  const layerColors = [
                    { color: '#06b6d4', glowColor: '#22d3ee' },
@@ -298,7 +266,6 @@ export const Pyramid = () => {
                         onMouseLeave={() => setActiveStep(null)}
                         className="relative group perspective-1000"
                      >
-                         {/* Card Container */}
                          <div className={`
                              relative overflow-hidden rounded-r-xl border-l-4 p-6 transition-all duration-500
                              ${isActive
@@ -308,7 +275,6 @@ export const Pyramid = () => {
                          `}
                          style={{ borderColor: isActive ? layer.glowColor : undefined }}
                          >
-                             {/* Active Glow Background */}
                              {isActive && (
                                  <motion.div
                                     layoutId="activeGlow"
@@ -337,7 +303,6 @@ export const Pyramid = () => {
                                      </p>
                                  </div>
 
-                                 {/* Icon */}
                                  <div className={`
                                      p-3 rounded-lg border transition-colors
                                      ${isActive

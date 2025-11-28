@@ -40,3 +40,127 @@ export interface FlywheelStep {
   items: string[];
   outcome: string;
 }
+
+export interface NavbarContent {
+  methodology: string;
+  process: string;
+  aiDemo: string;
+  services: string;
+  contact: string;
+  comingSoon: string;
+}
+
+export interface HeroContent {
+  titleStart: string;
+  titleHighlight: string;
+  subtitle: string;
+  tags: string[];
+  description: string;
+  badge: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+}
+
+export interface PyramidContent {
+  title: string;
+  steps: {
+    title: string;
+    description: string;
+    // We don't store icon/color in content as they are UI config
+  }[];
+}
+
+export interface ProcessContent {
+  labels: {
+    insight: string;
+    strategy: string;
+    activation: string;
+    system: string;
+  };
+  centerText: string;
+  steps: FlywheelStep[];
+}
+
+export interface ComparisonItem {
+  feature: string;
+  saas: string;
+  consulting: string;
+}
+
+export interface ComparisonContent {
+  title: string;
+  subtitle: string;
+  highlightBox: string;
+  saasTitle: string;
+  consultingTitle: string;
+  items: ComparisonItem[];
+}
+
+export interface DemoContent {
+  title: string;
+  subtitle: string;
+  placeholder: string;
+  buttonLoading: string;
+  button: string;
+  resultTitle: string;
+  resultDesc: string;
+}
+
+export interface PricingContent {
+  title: string;
+  description: string;
+  tabs: {
+    core: string;
+    modules: string;
+    standard: string;
+  };
+  categories: {
+    standard: {
+      title: string;
+      subtitle: string;
+      items: ServiceModule[];
+    };
+    modules: {
+      title: string;
+      subtitle: string;
+      items: ServiceModule[];
+    };
+    core: {
+      title: string;
+      subtitle: string;
+      items: ServiceModule[];
+    };
+  };
+  ctaCore: string;
+  ctaStandard: string;
+  ctaBook: string;
+}
+
+export interface FooterContent {
+  companyName: string;
+  description: string;
+  contactTitle: string;
+  wechatTitle: string;
+  wechatDesc: string;
+  rights: string;
+  privacy: string;
+  terms: string;
+}
+
+export interface ModalContent {
+  title: string;
+  subtitle: string;
+  highlight: string;
+}
+
+export interface ContentDictionary {
+  navbar: NavbarContent;
+  hero: HeroContent;
+  pyramid: PyramidContent;
+  process: ProcessContent;
+  comparison: ComparisonContent;
+  demo: DemoContent;
+  pricing: PricingContent;
+  footer: FooterContent;
+  modal: ModalContent;
+}

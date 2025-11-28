@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -10,8 +9,9 @@ import { GeminiDemo } from './components/GeminiDemo';
 import { Footer } from './components/Footer';
 import { ParallaxBackground } from './components/ui/ParallaxBackground';
 import { ContactModal } from './components/ContactModal';
+import { LanguageProvider } from './contexts/LanguageContext';
 
-function App() {
+function AppContent() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const openContact = () => setIsContactModalOpen(true);
@@ -35,4 +35,10 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
+  );
+}
