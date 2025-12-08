@@ -153,6 +153,24 @@ export interface ModalContent {
   highlight: string;
 }
 
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface FAQSection {
+  category: string;
+  description: string;
+  items: FAQItem[];
+}
+
+export interface FAQContent {
+  badge: string;
+  title: string;
+  subtitle: string;
+  sections: FAQSection[];
+}
+
 export interface ContentDictionary {
   navbar: NavbarContent;
   hero: HeroContent;
@@ -163,4 +181,5 @@ export interface ContentDictionary {
   pricing: PricingContent;
   footer: FooterContent;
   modal: ModalContent;
+  faq: FAQContent;
 }

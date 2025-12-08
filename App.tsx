@@ -6,6 +6,7 @@ import { Comparison } from './components/Comparison';
 import { Process } from './components/Process';
 import { Pricing } from './components/Pricing';
 import { GeminiDemo } from './components/GeminiDemo';
+import { FAQ } from './components/FAQ';
 import { Footer } from './components/Footer';
 import { ParallaxBackground } from './components/ui/ParallaxBackground';
 import { ContactModal } from './components/ContactModal';
@@ -28,6 +29,7 @@ function AppContent() {
         <Process />
         <GeminiDemo onContactClick={openContact} />
         <Pricing onContactClick={openContact} />
+        <FAQ />
       </main>
       <Footer />
       <ContactModal isOpen={isContactModalOpen} onClose={closeContact} />

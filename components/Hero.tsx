@@ -54,14 +54,14 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick }) => {
               <span className="text-sm font-medium text-gray-300">{heroContent.badge}</span>
             </motion.div>
 
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
               className="text-5xl md:text-8xl font-bold tracking-tight mb-8 leading-tight drop-shadow-2xl"
             >
               {heroContent.titleStart} <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-white to-brand-accent animate-gradient-x">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#F97316] animate-gradient-x">
                 {heroContent.titleHighlight}
               </span>
             </motion.h1>
@@ -104,9 +104,9 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick }) => {
               transition={{ duration: 0.5, delay: 0.7 }}
               className="flex flex-col sm:flex-row gap-6 justify-center items-center"
             >
-              <Button 
-                size="lg" 
-                className="shadow-[0_0_30px_-5px_rgba(99,102,241,0.6)] hover:shadow-[0_0_50px_-10px_rgba(99,102,241,0.8)] transition-all scale-100 hover:scale-105" 
+              <Button
+                size="lg"
+                className="shadow-[0_0_30px_-5px_rgba(37,99,235,0.6)] hover:shadow-[0_0_50px_-10px_rgba(249,115,22,0.8)] transition-all scale-100 hover:scale-105 animate-pulse-glow"
                 onClick={onContactClick}
               >
                 <QrCode className="mr-2 w-5 h-5" />

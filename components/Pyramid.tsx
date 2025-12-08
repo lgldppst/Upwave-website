@@ -17,7 +17,7 @@ interface LayerProps {
   onLeave: () => void;
 }
 
-function CrystalLayer({ level, title, size, color, glowColor, delay, zIndex, opacity, isActive, onHover, onLeave }: LayerProps) {
+const CrystalLayer: React.FC<LayerProps> = ({ level, title, size, color, glowColor, delay, zIndex, opacity, isActive, onHover, onLeave }) => {
   return (
     <div
       className="absolute left-1/2 -translate-x-1/2 cursor-pointer"
@@ -182,47 +182,49 @@ export const Pyramid = () => {
   const layers = steps.map((step, index) => {
     // English titles are inside parens in the main title for now, or could be separate fields
     // Extracting short title for the crystal label if needed, essentially hardcoded logic based on original design
-    const shortTitle = ["System", "Scale", "Validation"][index]; 
+    const shortTitle = ["System", "Scale", "Validation"][index];
 
     return {
       ...step.levelConfig,
       title: shortTitle,
-      color: step.color === "text-brand-accent" ? "#06b6d4" : step.color === "text-brand-primary" ? "#8b5cf6" : "#3b82f6", // Mapping tailwind text colors to hex for canvas/inline styles approximately
-      // Overriding above simplistic mapping with the config from constants to be safe
-      ...PYRAMID_UI_CONFIG[index], 
+      // Map colors for the canvas/inline styles based on the new constants
+      color: PYRAMID_UI_CONFIG[index].glowColor,
+      ...PYRAMID_UI_CONFIG[index],
       delay: index * 0.5,
     };
   });
 
   return (
-    <section id="methodology" className="py-24 bg-[#0B0F19] relative overflow-hidden">
+    <section id="methodology" className="py-16 md:py-24 bg-[#0B0F19] relative overflow-hidden">
 
       <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute bottom-0 left-0 w-full h-[50%] bg-[linear-gradient(to_right,#2a2a2a_1px,transparent_1px),linear-gradient(to_bottom,#2a2a2a_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_top,black,transparent)] opacity-20 transform perspective-[500px] rotateX(60deg) origin-bottom"></div>
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-secondary/10 rounded-full blur-[100px]" />
+        <div className="absolute bottom-0 left-0 w-full h-[50%] bg-[linear-gradient(to_right,#2a2a2a_1px,transparent_1px),linear-gradient(to_bottom,#2a2a2a_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_top,black,transparent)] opacity-20 transform perspective-[500px] rotateX(60deg) origin-bottom"></div>
+        {/* Updated ambient blobs to match Blue/Orange theme */}
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-accent/10 rounded-full blur-[100px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        <div className="text-center mb-12">
+        <div className="text-center mb-8 md:mb-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="inline-block"
           >
-             <h2 className="text-4xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 tracking-tight">
-                {content.pyramid.title}
-             </h2>
-             <div className="h-1 w-24 bg-brand-primary mx-auto rounded-full shadow-[0_0_20px_rgba(99,102,241,0.5)]"></div>
+            <h2 className="text-3xl md:text-6xl font-bold mb-4 md:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 tracking-tight">
+              {content.pyramid.title}
+            </h2>
+            <div className="h-1 w-24 bg-brand-primary mx-auto rounded-full shadow-[0_0_20px_rgba(37,99,235,0.5)]"></div>
           </motion.div>
         </div>
 
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16">
 
-          <div className="w-full lg:w-1/2 h-[600px] flex items-center justify-center relative">
-            <div className="relative w-full h-full">
+          {/* Scale down crystal on mobile */}
+          <div className="w-full lg:w-1/2 h-[450px] lg:h-[600px] flex items-center justify-center relative overflow-hidden lg:overflow-visible">
+            <div className="relative w-full h-full transform scale-[0.65] md:scale-90 lg:scale-100 origin-center translate-y-12 lg:translate-y-0">
               {steps.map((step, index) => {
                 const layerConfig = layers[index];
                 return (
@@ -245,80 +247,75 @@ export const Pyramid = () => {
             </div>
           </div>
 
-          <div className="w-full lg:w-1/2 space-y-8">
-             {steps.map((step, index) => {
-                 const isActive = activeStep === index;
-                 const layerColors = [
-                   { color: '#06b6d4', glowColor: '#22d3ee' },
-                   { color: '#8b5cf6', glowColor: '#a78bfa' },
-                   { color: '#3b82f6', glowColor: '#60a5fa' },
-                 ];
-                 const layer = layerColors[index];
+          <div className="w-full lg:w-1/2 space-y-6 md:space-y-8">
+            {steps.map((step, index) => {
+              const isActive = activeStep === index;
+              const layer = PYRAMID_UI_CONFIG[index];
 
-                 return (
-                     <motion.div
-                        key={index}
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 }}
-                        onMouseEnter={() => setActiveStep(index)}
-                        onMouseLeave={() => setActiveStep(null)}
-                        className="relative group perspective-1000"
-                     >
-                         <div className={`
-                             relative overflow-hidden rounded-r-xl border-l-4 p-6 transition-all duration-500
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  onMouseEnter={() => setActiveStep(index)}
+                  onMouseLeave={() => setActiveStep(null)}
+                  className="relative group perspective-1000"
+                >
+                  <div className={`
+                             relative overflow-hidden rounded-r-xl border-l-4 p-5 md:p-6 transition-all duration-500
                              ${isActive
-                                ? 'bg-white/10 border-white'
-                                : 'bg-white/5 border-gray-700 hover:bg-white/10'
-                             }
+                      ? 'bg-white/10 border-white'
+                      : 'bg-white/5 border-gray-700 hover:bg-white/10'
+                    }
                          `}
-                         style={{ borderColor: isActive ? layer.glowColor : undefined }}
-                         >
-                             {isActive && (
-                                 <motion.div
-                                    layoutId="activeGlow"
-                                    className="absolute inset-0 opacity-20 pointer-events-none"
-                                    style={{ background: `linear-gradient(90deg, ${layer.color}, transparent)` }}
-                                 />
-                             )}
+                    style={{ borderColor: isActive ? layer.glowColor : undefined }}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeGlow"
+                        className="absolute inset-0 opacity-20 pointer-events-none"
+                        style={{ background: `linear-gradient(90deg, ${layer.glowColor}, transparent)` }}
+                      />
+                    )}
 
-                             <div className="flex items-start justify-between relative z-10">
-                                 <div>
-                                     <div className="flex items-center gap-3 mb-3">
-                                         <span className={`
+                    <div className="flex items-start justify-between relative z-10">
+                      <div>
+                        <div className="flex items-center gap-3 mb-2 md:mb-3">
+                          <span className={`
                                              text-xs font-mono px-2 py-1 rounded border
                                              ${isActive ? 'text-white border-white/50' : 'text-gray-500 border-gray-700'}
                                          `}
-                                         style={{ backgroundColor: isActive ? layer.color : 'transparent' }}
-                                         >
-                                             LEVEL 0{index + 1}
-                                         </span>
-                                         <h3 className={`text-xl font-bold ${isActive ? 'text-white' : 'text-gray-300'}`}>
-                                             {step.title}
-                                         </h3>
-                                     </div>
-                                     <p className="text-gray-400 text-sm leading-relaxed max-w-lg">
-                                         {step.description}
-                                     </p>
-                                 </div>
+                            style={{ backgroundColor: isActive ? layer.glowColor : 'transparent', borderColor: isActive ? layer.glowColor : undefined }}
+                          >
+                            LEVEL 0{index + 1}
+                          </span>
+                          <h3 className={`text-lg md:text-xl font-bold ${isActive ? 'text-white' : 'text-gray-300'}`}>
+                            {step.title}
+                          </h3>
+                        </div>
+                        <p className="text-gray-400 text-sm leading-relaxed max-w-lg">
+                          {step.description}
+                        </p>
+                      </div>
 
-                                 <div className={`
-                                     p-3 rounded-lg border transition-colors
+                      <div className={`
+                                     p-2 md:p-3 rounded-lg border transition-colors hidden sm:block
                                      ${isActive
-                                        ? 'bg-black/40 text-white'
-                                        : 'bg-black/20 border-white/10 text-gray-500'
-                                     }
+                          ? 'bg-black/40 text-white'
+                          : 'bg-black/20 border-white/10 text-gray-500'
+                        }
                                  `}
-                                 style={{ borderColor: isActive ? layer.glowColor : undefined }}
-                                 >
-                                     <step.icon size={24} color={isActive ? layer.glowColor : undefined} />
-                                 </div>
-                             </div>
-                         </div>
-                     </motion.div>
-                 );
-             })}
+                        style={{ borderColor: isActive ? layer.glowColor : undefined }}
+                      >
+                        <step.icon size={24} color={isActive ? layer.glowColor : undefined} />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
 
         </div>

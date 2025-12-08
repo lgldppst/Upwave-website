@@ -4,26 +4,26 @@ import { ContentDictionary } from './types';
 export const PYRAMID_UI_CONFIG = [
   {
     icon: Brain,
-    color: "text-brand-accent", // Pink/Purple
+    color: "text-brand-accent", // Vitality Orange
     bg: "from-brand-accent/20 to-brand-accent/5",
     border: "border-brand-accent/30",
-    glowColor: "#22d3ee",
+    glowColor: "#F97316", // Orange glow
     levelConfig: { level: "L1", size: 160, zIndex: 3, opacity: 40 }
   },
   {
     icon: Rocket,
-    color: "text-brand-primary", // Indigo
+    color: "text-brand-primary", // Trust Blue
     bg: "from-brand-primary/20 to-brand-primary/5",
     border: "border-brand-primary/30",
-    glowColor: "#a78bfa",
+    glowColor: "#2563EB", // Blue glow
     levelConfig: { level: "L2", size: 220, zIndex: 2, opacity: 35 }
   },
   {
     icon: ShieldCheck,
-    color: "text-brand-secondary", // Purple
+    color: "text-brand-secondary", // Depth Violet
     bg: "from-brand-secondary/20 to-brand-secondary/5",
     border: "border-brand-secondary/30",
-    glowColor: "#60a5fa",
+    glowColor: "#7C3AED", // Violet glow
     levelConfig: { level: "L3", size: 280, zIndex: 1, opacity: 30 }
   }
 ];
@@ -40,7 +40,7 @@ const CONTENT_ZH: ContentDictionary = {
   hero: {
     badge: "TikTok 增长引擎已就绪",
     titleStart: "为增长而生",
-    titleHighlight: "AI 将指引你的完美爆品",
+    titleHighlight: "AI 赋能你的完美爆品方案",
     subtitle: "基于 50万+ 达人数据库和 AI 算法，45 天帮你打造下一个 TikTok 爆品",
     tags: ["500+ 合作品牌", "85% 爆品预测准确率", "4.2倍 平均 ROI"],
     description: "我们以数据与方法论驱动，从品类趋势、内容机制到达人结构深度建模，帮助品牌构建可复制、可持续的增长体系——真正跑出销量结果，而不是短期试运气。",
@@ -280,6 +280,63 @@ const CONTENT_ZH: ContentDictionary = {
     title: "添加专家顾问",
     subtitle: "扫码添加企业微信，免费咨询",
     highlight: "获取更多增长案例"
+  },
+  faq: {
+    badge: "战略问询",
+    title: "战略问询与决策辅助",
+    subtitle: "为了协助您更高效地评估我们的合作价值，我们将常见的决策关切整理如下",
+    sections: [
+      {
+        category: "📌 关于服务匹配与定位",
+        description: "Service Fit & Positioning",
+        items: [
+          {
+            question: "Q1：我们的品牌有内部投放团队，还需要购买【专项咨询】或【标准产品】吗？",
+            answer: "A：这正是我们设计模块化服务的初衷。\n\n多数品牌内部团队擅长「执行」，但往往陷入重复劳动的战术陷阱，缺乏宏观的「战略视角」或高效的「筛选工具」。\n\n• 对于标准产品（Agent）：它是您团队的「效能倍增器」。通过外包繁琐的初筛工作，释放您团队 30%-50% 的核心工时，让他们专注于更具高价值的 BD 谈判与内容共创。\n\n• 对于专项咨询：我们充当「外部脑库」的角色。为您的团队引入经过市场验证的方法论（Best Practices）和数据模型，解决「选不准」、「推不动」的特定卡点。"
+          },
+          {
+            question: "Q2：【标准产品】中的 Agent 推荐，与我直接购买数据 SaaS 软件有何本质区别？",
+            answer: "A：本质区别在于：一个是「原材料」，一个是「半成品」。\n\nSaaS 软件提供的是海量的原始数据，您需要投入大量人力去清洗、甄别、分析（Buying Tools）。\n\n我们交付的是决策结果（Buying Outcomes）。我们的 Agent 服务包含了隐性的「专家筛选逻辑」，通过专有模型过滤了 80% 的无效数据，直接交付可执行的建联名单，帮您规避了工具的学习成本与运营的时间成本。"
+          },
+          {
+            question: "Q3：我不确定该选择轻量级体验还是全案咨询，有什么建议？",
+            answer: "A：建议采用「敏捷验证（MVP）」的路径。\n\n如果您的品牌处于 0-1 阶段，或对某一新品类的达人画像尚不清晰，建议先通过 ¥299 试点版（Pilot Program）进行低成本测试。\n\n一旦验证了「人-货」匹配模型的有效性，再考虑升级为 ¥1,599 订阅版 扩大规模，或通过 全案咨询 进行系统化放量。"
+          }
+        ]
+      },
+      {
+        category: "📈 关于结果与交付",
+        description: "Outcome & Methodology",
+        items: [
+          {
+            question: "Q4：在【核心服务】中，你们如何确保增长结果的确定性？",
+            answer: "A：我们通过「全链路闭环管理」来对抗市场的不确定性。\n\n不同于仅负责「买量」的传统服务商，我们将控制点前置和后移：\n\n• 前置风控：通过独家数据模型，在选人阶段排除「假数据」与「低转化潜力」账号。\n\n• 过程干预：实时监控投放 ROI，针对数据异常进行敏捷调优（Agile Optimization）。\n\n• 资产沉淀：不仅仅关注单次 ROI，更注重品牌声量（Brand Equity）的留存，确保每一分预算都在积累品牌资产。"
+          },
+          {
+            question: "Q5：【行业标杆共创计划】中的「优先交付」具体指什么？",
+            answer: "A：这是针对战略级合作伙伴的资源倾斜机制。\n\n作为细分赛道的首位签约客户，您的项目将由合伙人级别（Partner Level）亲自督导。\n\n在数据跑取、策略方案产出及达人建联排期上，享有 P0 级（最高优先级）的处理通道，确保您在时间窗口期内快人一步建立竞争壁垒。"
+          },
+          {
+            question: "Q6：你们的数据来源与筛选逻辑是什么？",
+            answer: "A：基于多维数据的混合模型。\n\n我们不依赖单一的数据源。我们的筛选模型融合了公开市场数据、过往投放的实战沉淀数据（Proprietary Data）以及内容语义分析。\n\n我们不仅看粉丝量（Vanity Metrics），更关注粉丝画像的重合度、达人的商业履约能力及过往带货的真实转化数据。"
+          }
+        ]
+      },
+      {
+        category: "💼 合作流程",
+        description: "Engagement Process",
+        items: [
+          {
+            question: "Q7：下单【标准产品】后，我多久能收到报告？",
+            answer: "A：极速响应机制。\n\n• ¥299 试点版：承诺在 24 小时内完成交付，确保您的业务流不断档。\n\n• ¥1,599 订阅版：按照约定的周度节点（如每周一上午）准时发送，形成规律化的工作流。"
+          },
+          {
+            question: "Q8：如果我对推荐的达人满意度不高，支持售后调整吗？",
+            answer: "A：\n\n• 对于 ¥299 试点版，这是基于客观数据模型的单次快照交付，不支持主观置换，但报告中包含的画像分析本身具有极高的复盘价值。\n\n• 对于 ¥1,599 订阅版，我们会根据您的周度反馈（Feedback Loop）不断校准推荐模型。您的每一次反馈，都会让下周的推荐更加精准。"
+          }
+        ]
+      }
+    ]
   }
 };
 
@@ -535,6 +592,63 @@ const CONTENT_EN: ContentDictionary = {
     title: "Add Expert Consultant",
     subtitle: "Scan WeChat for free consultation",
     highlight: "Get more growth case studies"
+  },
+  faq: {
+    badge: "Strategic Inquiries",
+    title: "Strategic Inquiries & FAQ",
+    subtitle: "To help you evaluate our partnership value more efficiently, we've compiled common decision-making concerns",
+    sections: [
+      {
+        category: "📌 Service Fit & Positioning",
+        description: "",
+        items: [
+          {
+            question: "Q1: Our brand has an internal campaign team. Do we still need [Consulting] or [Standard Products]?",
+            answer: "A: This is precisely why we designed modular services.\n\nMost internal teams excel at 'execution' but often fall into tactical traps of repetitive work, lacking strategic perspective or efficient screening tools.\n\n• Standard Products (Agent): It's your team's 'efficiency multiplier'. By outsourcing tedious screening work, we free up 30%-50% of your team's core hours for high-value BD negotiations and content co-creation.\n\n• Specialized Consulting: We act as your 'external brain trust', introducing market-validated methodologies and data models to solve specific bottlenecks in 'selection accuracy' and 'scalability'."
+          },
+          {
+            question: "Q2: What's the fundamental difference between Agent recommendations and buying SaaS software directly?",
+            answer: "A: The essential difference: one is 'raw materials', the other is 'semi-finished products'.\n\nSaaS software provides massive raw data requiring significant manpower to clean, filter, and analyze (Buying Tools).\n\nWe deliver decision outcomes (Buying Outcomes). Our Agent service includes implicit 'expert screening logic', filtering out 80% of invalid data through proprietary models, directly delivering executable contact lists while avoiding tool learning curves and operational time costs."
+          },
+          {
+            question: "Q3: I'm unsure whether to choose lightweight experience or full consulting. Any suggestions?",
+            answer: "A: We recommend an 'Agile Validation (MVP)' approach.\n\nIf your brand is in the 0-1 stage or unclear about creator profiles for a new category, start with the ¥299 Pilot Program for low-cost testing.\n\nOnce you've validated the 'product-creator' matching model's effectiveness, consider upgrading to the ¥1,599 Subscription for scaling or Full Consulting for systematic expansion."
+          }
+        ]
+      },
+      {
+        category: "📈 Outcome & Methodology",
+        description: "",
+        items: [
+          {
+            question: "Q4: How do you ensure growth outcome certainty in [Core Service]?",
+            answer: "A: We combat market uncertainty through 'full-cycle closed-loop management'.\n\nUnlike traditional service providers who only handle 'media buying', we extend control points both upstream and downstream:\n\n• Upstream Risk Control: Exclusive data models filter out 'fake data' and 'low-conversion potential' accounts during creator selection.\n\n• Process Intervention: Real-time ROI monitoring with agile optimization for data anomalies.\n\n• Asset Accumulation: Beyond single-campaign ROI, we focus on Brand Equity retention, ensuring every budget dollar accumulates brand assets."
+          },
+          {
+            question: "Q5: What does 'priority delivery' mean in [Pioneer Partner Program]?",
+            answer: "A: This is a resource allocation mechanism for strategic-level partners.\n\nAs the first signing client in your niche sector, your project receives Partner-Level supervision.\n\nIn data processing, strategy formulation, and creator outreach scheduling, you enjoy P0-level (highest priority) processing channels, ensuring you establish competitive barriers ahead of the time window."
+          },
+          {
+            question: "Q6: What are your data sources and screening logic?",
+            answer: "A: Based on a multi-dimensional hybrid model.\n\nWe don't rely on a single data source. Our screening model integrates public market data, proprietary campaign performance data, and content semantic analysis.\n\nWe look beyond follower counts (Vanity Metrics) to focus on audience overlap, creator commercial reliability, and actual conversion data from past campaigns."
+          }
+        ]
+      },
+      {
+        category: "💼 Engagement Process",
+        description: "",
+        items: [
+          {
+            question: "Q7: How soon will I receive the report after ordering [Standard Products]?",
+            answer: "A: Rapid response mechanism.\n\n• ¥299 Pilot: Committed delivery within 24 hours to keep your business flow uninterrupted.\n\n• ¥1,599 Subscription: Delivered on agreed weekly cadence (e.g., every Monday morning), forming a regular workflow."
+          },
+          {
+            question: "Q8: If I'm not satisfied with recommended creators, is post-sale adjustment supported?",
+            answer: "A:\n\n• For ¥299 Pilot: This is a one-time snapshot delivery based on objective data models, without subjective replacement support. However, the persona analysis itself has high retrospective value.\n\n• For ¥1,599 Subscription: We continuously calibrate recommendation models based on your weekly feedback (Feedback Loop). Each feedback makes next week's recommendations more accurate."
+          }
+        ]
+      }
+    ]
   }
 };
 

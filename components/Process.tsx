@@ -41,12 +41,12 @@ export const Process = () => {
                       transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
                       className="absolute inset-0 z-10 w-full h-full pointer-events-none"
                     >
-                         <div className="absolute top-1/2 left-1/2 w-48 h-[2px] bg-gradient-to-r from-transparent via-brand-primary to-transparent rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[0deg] translate-x-24 shadow-[0_0_10px_rgba(99,102,241,0.8)]" />
+                         <div className="absolute top-1/2 left-1/2 w-48 h-[2px] bg-gradient-to-r from-transparent via-brand-primary to-transparent rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[0deg] translate-x-24 shadow-[0_0_10px_rgba(37,99,235,0.8)]" />
                          <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-white rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[0deg] translate-x-[16rem]" />
 
-                         <div className="absolute top-1/2 left-1/2 w-32 h-[2px] bg-gradient-to-r from-transparent via-brand-accent to-transparent rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[120deg] translate-x-32 shadow-[0_0_10px_rgba(236,72,153,0.8)]" />
-                         
-                         <div className="absolute top-1/2 left-1/2 w-40 h-[2px] bg-gradient-to-r from-transparent via-brand-secondary to-transparent rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[240deg] translate-x-28 shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
+                         <div className="absolute top-1/2 left-1/2 w-32 h-[2px] bg-gradient-to-r from-transparent via-brand-accent to-transparent rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[120deg] translate-x-32 shadow-[0_0_10px_rgba(249,115,22,0.8)]" />
+
+                         <div className="absolute top-1/2 left-1/2 w-40 h-[2px] bg-gradient-to-r from-transparent via-brand-secondary to-transparent rounded-full blur-[1px] origin-left -translate-y-1/2 rotate-[240deg] translate-x-28 shadow-[0_0_10px_rgba(124,58,237,0.8)]" />
                     </motion.div>
 
                     <motion.div 
@@ -60,10 +60,10 @@ export const Process = () => {
                         <div className="absolute inset-16 rounded-full border-2 border-brand-secondary/20 border-b-brand-secondary/80 border-l-transparent border-r-transparent border-t-transparent rotate-90"></div>
                         
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 w-6 h-6 bg-brand-primary/20 rounded-full blur-sm"></div>
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 w-3 h-3 bg-brand-primary rounded-full shadow-[0_0_20px_rgba(99,102,241,1)]"></div>
-                        
-                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 w-4 h-4 bg-brand-secondary rounded-full shadow-[0_0_20px_rgba(168,85,247,1)]"></div>
-                        <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-3 h-3 bg-brand-accent rounded-full shadow-[0_0_20px_rgba(236,72,153,1)]"></div>
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 w-3 h-3 bg-brand-primary rounded-full shadow-[0_0_20px_rgba(37,99,235,1)]"></div>
+
+                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-2 w-4 h-4 bg-brand-secondary rounded-full shadow-[0_0_20px_rgba(124,58,237,1)]"></div>
+                        <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-3 h-3 bg-brand-accent rounded-full shadow-[0_0_20px_rgba(249,115,22,1)]"></div>
                     </motion.div>
 
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-brand-primary/10 rounded-full blur-3xl animate-pulse"></div>
