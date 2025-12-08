@@ -37,7 +37,7 @@ export const Footer = () => {
           <div className="flex flex-col md:items-end">
             <h4 className="text-lg font-semibold text-white mb-4">{footer.wechatTitle}</h4>
             <div className="bg-white p-2 rounded-lg inline-block shadow-xl w-fit">
-              <img src="https://youke1.picui.cn/s1/2025/11/27/69280a8c875a4.png" alt="Contact WeChat" className="w-32 h-32" />
+              <img src="/qrcode.png" alt="Contact WeChat" className="w-32 h-32" />
             </div>
             <p className="text-gray-400 mt-3 text-xs">{footer.wechatDesc}</p>
           </div>

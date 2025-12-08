@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { ArrowRight, QrCode, CheckCircle2 } from 'lucide-react';
 import { Button } from './ui/Button';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -10,6 +10,8 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onContactClick }) => {
   const containerRef = useRef(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoLoaded, setVideoLoaded] = useState(false);
   const { content } = useLanguage();
   const heroContent = content.hero;
 
@@ -21,17 +23,48 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick }) => {
   const yText = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const opacityText = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      const handleLoadedData = () => setVideoLoaded(true);
+      video.addEventListener('loadeddata', handleLoadedData);
+
+      // 如果视频已经加载完成（比如缓存的情况）
+      if (video.readyState >= 3) {
+        setVideoLoaded(true);
+      }
+
+      return () => {
+        video.removeEventListener('loadeddata', handleLoadedData);
+      };
+    }
+  }, []);
+
   return (
     <section ref={containerRef} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
 
       <div className="fixed inset-0 z-0">
         <div className="absolute inset-0 bg-brand-dark/80 z-10" />
+
+        {/* 加载占位符 */}
+        {!videoLoaded && (
+          <div className="absolute inset-0 bg-brand-dark flex items-center justify-center z-5">
+            <div className="flex flex-col items-center gap-4">
+              <div className="w-12 h-12 border-4 border-brand-primary/30 border-t-brand-primary rounded-full animate-spin" />
+              <p className="text-gray-400 text-sm">加载中...</p>
+            </div>
+          </div>
+        )}
+
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-100"
+          preload="auto"
+          className="w-full h-full object-cover transition-opacity duration-1000"
+          style={{ opacity: videoLoaded ? 1 : 0 }}
         >
           <source src="/backvideo.mp4" type="video/mp4" />
         </video>

@@ -50,9 +50,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </p>
 
               <div className="bg-gray-50 p-4 rounded-2xl border-2 border-dashed border-gray-200 mb-6 inline-block">
-                <img 
-                  src="https://youke1.picui.cn/s1/2025/11/27/69280a8c875a4.png" 
-                  alt="WeChat QR Code" 
+                <img
+                  src="/qrcode.png"
+                  alt="WeChat QR Code"
                   className="w-48 h-48 object-cover rounded-lg"
                 />
               </div>
