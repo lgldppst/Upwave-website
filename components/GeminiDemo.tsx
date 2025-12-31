@@ -14,7 +14,7 @@ export const GeminiDemo: React.FC<GeminiDemoProps> = ({ onContactClick }) => {
   const demoContent = content.demo;
 
   const handleAnalysisClick = () => {
-    onContactClick();
+    window.open('https://upwaveai.com/agent/', '_blank', 'noopener,noreferrer');
   };
 
   return (

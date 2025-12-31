@@ -200,13 +200,29 @@ export const Pricing: React.FC<PricingProps> = ({ onContactClick }) => {
                             </div>
 
                             <div className="mt-auto pt-4">
-                                <Button 
-                                    variant="outline"
-                                    className="w-full text-lg py-4"
-                                    onClick={onContactClick}
-                                >
-                                    {activeTab === 'standard' ? pricing.ctaStandard : pricing.ctaBook}
-                                </Button>
+                                {activeTab === 'standard' ? (
+                                    <a
+                                        href="https://upwaveai.com/agent/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="block"
+                                    >
+                                        <Button
+                                            variant="outline"
+                                            className="w-full text-lg py-4"
+                                        >
+                                            {pricing.ctaStandard}
+                                        </Button>
+                                    </a>
+                                ) : (
+                                    <Button
+                                        variant="outline"
+                                        className="w-full text-lg py-4"
+                                        onClick={onContactClick}
+                                    >
+                                        {pricing.ctaBook}
+                                    </Button>
+                                )}
                             </div>
                        </div>
                    )}

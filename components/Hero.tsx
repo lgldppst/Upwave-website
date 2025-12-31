@@ -146,19 +146,19 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick }) => {
               {heroContent.ctaPrimary}
             </Button>
 
-            <div className="relative group">
+            <a
+                href="https://upwaveai.com/agent/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
               <Button
                 variant="outline"
                 size="lg"
-                className="backdrop-blur-md border-white/20 bg-black/20 text-gray-400 cursor-not-allowed hover:bg-black/20"
-                disabled
+                className="backdrop-blur-md border-white/20 hover:border-brand-primary/50"
               >
                 {heroContent.ctaSecondary} <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-              <div className="absolute -top-3 -right-3 bg-brand-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-lg border border-white/20">
-                Coming Soon
-              </div>
-            </div>
+            </a>
           </motion.div>
         </motion.div>
       </div>

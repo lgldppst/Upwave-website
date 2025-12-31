@@ -60,18 +60,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
               {content.navbar.process}
             </button>
             
-            {/* AI Demo - Coming Soon */}
-            <div className="relative group flex items-center">
-                <button 
-                    disabled
-                    className="text-gray-500 font-medium cursor-not-allowed flex items-center gap-1"
-                >
-                    {content.navbar.aiDemo}
-                    <span className="text-[10px] bg-brand-primary/20 text-brand-primary border border-brand-primary/30 px-1.5 py-0.5 rounded ml-1">
-                      {content.navbar.comingSoon}
-                    </span>
-                </button>
-            </div>
+            {/* AI Demo */}
+            <a
+                href="https://upwaveai.com/agent/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-white transition-colors cursor-pointer text-base font-medium"
+            >
+                {content.navbar.aiDemo}
+            </a>
 
             <button onClick={() => scrollToSection('services')} className="text-gray-300 hover:text-white transition-colors cursor-pointer text-base font-medium">
               {content.navbar.services}
@@ -93,7 +90,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
             </Button>
           </div>
 
-          <div className="md:hidden flex items-center gap-4">
+          <div className="md:hidden flex items-center gap-2">
+            <Button variant="primary" size="sm" onClick={onContactClick} className="text-sm px-3 py-1.5">
+              {content.navbar.contact}
+            </Button>
             <button
               onClick={toggleLanguage}
               className="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-full transition-all"
@@ -119,13 +119,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onContactClick }) => {
             <button onClick={() => scrollToSection('process')} className="block w-full text-left px-3 py-2 text-gray-300 cursor-pointer">
               {content.navbar.process}
             </button>
-            
-            <div className="px-3 py-2 flex items-center justify-between text-gray-500">
-                <span>{content.navbar.aiDemo}</span>
-                <span className="text-[10px] bg-brand-primary/20 text-brand-primary border border-brand-primary/30 px-1.5 py-0.5 rounded">
-                  {content.navbar.comingSoon}
-                </span>
-            </div>
+
+            <a
+                href="https://upwaveai.com/agent/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full text-left px-3 py-2 text-gray-300 hover:text-white cursor-pointer"
+                onClick={() => setIsMobileMenuOpen(false)}
+            >
+                {content.navbar.aiDemo}
+            </a>
 
             <button onClick={() => scrollToSection('services')} className="block w-full text-left px-3 py-2 text-gray-300 cursor-pointer">
               {content.navbar.services}
